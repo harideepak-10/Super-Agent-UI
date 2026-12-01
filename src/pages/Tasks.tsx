@@ -9,6 +9,7 @@ import { Button, Card, Empty, ErrorBox, Loading, PageHeader, StatusBadge } from 
 import { AgentIcon } from "@/components/AgentIcon";
 import { AttachButtons, AttachmentChips, DropZone, Uploading, taskBody, useAttachments } from "@/components/TaskFiles";
 import { toast } from "@/components/toast";
+import { VoiceInput } from "@/components/VoiceInput";
 
 const FILTERS = [
   { v: "", l: "All" }, { v: "running", l: "Running" }, { v: "queued", l: "Queued" }, { v: "waiting_approval", l: "Needs approval" }, { v: "needs_input", l: "Needs answer" }, { v: "answered", l: "Answered" },
@@ -165,6 +166,7 @@ export function NewTask() {
             {attach.items.length > 0 && <div className="px-3 pb-2"><AttachmentChips items={attach.items} onRemove={attach.remove} /></div>}
             <div className="flex flex-wrap items-center gap-2 px-3 pb-2 text-[11px] text-muted">
               <AttachButtons onAdd={attach.add} />
+              <VoiceInput value={prompt} onChange={(t) => { setPrompt(t); setNotice(null); }} maxLength={max} />
               <span className="hidden sm:inline">PDF, Word, Excel, PPT, images, folders or zips · drop files here</span>
               <span className="ml-auto">{run.isPending && attach.items.length ? <Uploading /> : <>Ctrl + Enter to run · {prompt.length}/{max}</>}</span>
             </div>

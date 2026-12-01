@@ -15,6 +15,7 @@ import { toast } from "@/components/toast";
 import { useAuth } from "@/store/auth";
 import { type Answer, AttachButtons, AttachmentChips, DropZone, InputOptions, SentFiles, TaskDocuments, Uploading, taskBody, useAttachments } from "@/components/TaskFiles";
 import { Avatar } from "@/components/Layout";
+import { VoiceInput } from "@/components/VoiceInput";
 
 const ACTIVE = ["queued", "running", "waiting_approval"];
 type Convo = { key: string; conversationId: string | null; title: string; last: string; status: string; agentName?: string | null; tasks: Task[] };
@@ -360,6 +361,7 @@ export default function Chat() {
             />
             <div className="flex flex-wrap items-center gap-2 px-3 pb-2.5">
               <AttachButtons onAdd={attach.add} compact />
+              <VoiceInput value={draft} onChange={setDraft} maxLength={500} />
               <Select value={agentId} onChange={(e) => setAgentId(e.target.value)} className="h-8 max-w-[200px] text-xs">
                 <option value="">Default Assistant</option>
                 {agents.map((a) => <option key={a.id} value={a.id}>{a.name}</option>)}
